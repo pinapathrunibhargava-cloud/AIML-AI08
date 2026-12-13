@@ -1,0 +1,609 @@
+{
+  "activity": "Activity 01 - LLM Evals (Day 12 Activity6-RAG-Pipeline)",
+  "rag_source": {
+    "project_dir": "C:\\Users\\pinap\\OneDrive\\Desktop\\Day12-AI04\\Activity6-RAG-Pipeline",
+    "collection_name": "rag_policy_documents",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "chroma_chunk_count": 60
+  },
+  "summary": {
+    "total_cases": 10,
+    "passed": 8,
+    "failed": 2,
+    "pass_rate_pct": 80.0,
+    "candidate_passed": 8,
+    "candidate_failed": 2,
+    "human_passed": 8,
+    "human_failed": 2,
+    "failure_categories": {
+      "Incomplete or Incorrect Answer": 1,
+      "Retrieval Miss": 1
+    },
+    "human_reviewed_cases": 10,
+    "pending_human_review_cases": 0,
+    "candidate_human_agreement": "10/10",
+    "candidate_human_agreement_pct": 100.0
+  },
+  "results": [
+    {
+      "case_id": "DAY12-01",
+      "origin": "smoke_test_selection",
+      "question": "How many casual leave days are employees entitled to?",
+      "answerable": true,
+      "expected_source_files": [
+        "casual_leave_policy.md",
+        "leave_policy.md"
+      ],
+      "expected_facts": [
+        "12 days",
+        "casual leave"
+      ],
+      "reference_context": "[casual_leave_policy.md]\n# Casual Leave Policy\n\n## Casual Leave Entitlement\nEmployees are eligible for 12 days of casual leave per year.\n\n## Leave Request\nEmployees should submit casual leave requests through the leave management system, preferably three working days in advance.\n\n## Approval Process\nCasual leave must be approved by the reporting manager before the employee takes the leave.\n\n[leave_policy.md]\n# Employee Leave Policy\n\n## Annual Leave\nEmployees are eligible for 12 days of casual leave and 8 days of sick leave per year. Leave balances are maintained by the HR department.\n\n## Leave Application\nEmployees must submit leave requests through the company's leave management system. Planned leave should be requested at least three working days in advance.\n\n## Leave Approval\nAll leave requests require approval from the reporting manager. Employees should receive approval before taking planned leave.",
+      "retrieved_chunk_ids": [
+        "casual_leave_policy.md_section1_chunk0",
+        "leave_policy.md_section1_chunk0",
+        "casual_leave_policy.md_section2_chunk0"
+      ],
+      "retrieved_source_files": [
+        "casual_leave_policy.md",
+        "leave_policy.md",
+        "casual_leave_policy.md"
+      ],
+      "retrieval_distances": [
+        0.1136,
+        0.2286,
+        0.2907
+      ],
+      "retrieved_chunks": [
+        {
+          "id": "casual_leave_policy.md_section1_chunk0",
+          "source": "casual_leave_policy.md",
+          "section": "Casual Leave Entitlement",
+          "distance": 0.1136,
+          "text": "Employees are eligible for 12 days of casual leave per year."
+        },
+        {
+          "id": "leave_policy.md_section1_chunk0",
+          "source": "leave_policy.md",
+          "section": "Annual Leave",
+          "distance": 0.2286,
+          "text": "Employees are eligible for 12 days of casual leave and 8 days of sick leave per year. Leave balances are maintained by the HR department."
+        },
+        {
+          "id": "casual_leave_policy.md_section2_chunk0",
+          "source": "casual_leave_policy.md",
+          "section": "Leave Request",
+          "distance": 0.2907,
+          "text": "Employees should submit casual leave requests through the leave management system, preferably three working days in advance."
+        }
+      ],
+      "generated_answer": "Employees are entitled to **12 days of casual leave per year**\u3010casual_leave_policy.md_section1_chunk0\u3011.",
+      "auto_checks": {
+        "retrieval_correct": true,
+        "factual_accuracy": true,
+        "completeness": true,
+        "citation_present": true,
+        "refusal_correct": true
+      },
+      "candidate_label": "Pass",
+      "human_label": "Pass",
+      "review_status": "REVIEWED",
+      "one_line_explanation": "Retrieved ['casual_leave_policy.md', 'leave_policy.md', 'casual_leave_policy.md'] and generated a grounded, cited answer covering all expected facts.",
+      "failure_category": null,
+      "notes": "smoke_test.py #1",
+      "expected_doc_id": "casual_leave_policy.md, leave_policy.md",
+      "retrieved_doc_ids": [
+        "casual_leave_policy.md",
+        "leave_policy.md",
+        "casual_leave_policy.md"
+      ]
+    },
+    {
+      "case_id": "DAY12-02",
+      "origin": "smoke_test_selection",
+      "question": "What are the standard office working hours?",
+      "answerable": true,
+      "expected_source_files": [
+        "working_hours.md"
+      ],
+      "expected_facts": [
+        "9:00 AM",
+        "6:00 PM"
+      ],
+      "reference_context": "[working_hours.md]\n# Working Hours Policy\n\n## Office Timings\nThe standard working schedule is from 9:00 AM to 6:00 PM, Monday through Friday.\n\n## Break Period\nEmployees may take scheduled breaks during the working day according to team guidelines.\n\n## Overtime\nAny overtime work must be discussed with and approved by the reporting manager in advance.",
+      "retrieved_chunk_ids": [
+        "working_hours.md_section1_chunk0"
+      ],
+      "retrieved_source_files": [
+        "working_hours.md"
+      ],
+      "retrieval_distances": [
+        0.3305
+      ],
+      "retrieved_chunks": [
+        {
+          "id": "working_hours.md_section1_chunk0",
+          "source": "working_hours.md",
+          "section": "Office Timings",
+          "distance": 0.3305,
+          "text": "The standard working schedule is from 9:00 AM to 6:00 PM, Monday through Friday."
+        }
+      ],
+      "generated_answer": "The standard office working hours are\u202f9:00\u202fAM\u202fto\u202f6:00\u202fPM, Monday through Friday. \u3010working_hours.md_section1_chunk0\u3011",
+      "auto_checks": {
+        "retrieval_correct": true,
+        "factual_accuracy": true,
+        "completeness": true,
+        "citation_present": true,
+        "refusal_correct": true
+      },
+      "candidate_label": "Pass",
+      "human_label": "Pass",
+      "review_status": "REVIEWED",
+      "one_line_explanation": "Retrieved ['working_hours.md'] and generated a grounded, cited answer covering all expected facts.",
+      "failure_category": null,
+      "notes": "smoke_test.py #5",
+      "expected_doc_id": "working_hours.md",
+      "retrieved_doc_ids": [
+        "working_hours.md"
+      ]
+    },
+    {
+      "case_id": "DAY12-03",
+      "origin": "smoke_test_selection",
+      "question": "What should employees do if they forget to mark attendance?",
+      "answerable": true,
+      "expected_source_files": [
+        "attendance_policy.md"
+      ],
+      "expected_facts": [
+        "correction request",
+        "HR"
+      ],
+      "reference_context": "[attendance_policy.md]\n# Employee Attendance Policy\n\n## Daily Attendance\nAll employees must record their attendance using the company's attendance management system when starting and finishing work.\n\n## Attendance Regularity\nEmployees are expected to maintain regular attendance and inform their reporting manager about unexpected absences.\n\n## Attendance Correction\nIf an employee forgets to mark attendance, they must submit an attendance correction request to HR with a valid explanation.",
+      "retrieved_chunk_ids": [
+        "attendance_policy.md_section3_chunk0",
+        "attendance_policy.md_section2_chunk0",
+        "attendance_policy.md_section1_chunk0"
+      ],
+      "retrieved_source_files": [
+        "attendance_policy.md",
+        "attendance_policy.md",
+        "attendance_policy.md"
+      ],
+      "retrieval_distances": [
+        0.207,
+        0.3336,
+        0.4106
+      ],
+      "retrieved_chunks": [
+        {
+          "id": "attendance_policy.md_section3_chunk0",
+          "source": "attendance_policy.md",
+          "section": "Attendance Correction",
+          "distance": 0.207,
+          "text": "If an employee forgets to mark attendance, they must submit an attendance correction request to HR with a valid explanation."
+        },
+        {
+          "id": "attendance_policy.md_section2_chunk0",
+          "source": "attendance_policy.md",
+          "section": "Attendance Regularity",
+          "distance": 0.3336,
+          "text": "Employees are expected to maintain regular attendance and inform their reporting manager about unexpected absences."
+        },
+        {
+          "id": "attendance_policy.md_section1_chunk0",
+          "source": "attendance_policy.md",
+          "section": "Daily Attendance",
+          "distance": 0.4106,
+          "text": "All employees must record their attendance using the company's attendance management system when starting and finishing work."
+        }
+      ],
+      "generated_answer": "If an employee forgets to mark attendance, they must submit an attendance correction request to HR along with a valid explanation. \u3010attendance_policy.md_section3_chunk0\u3011",
+      "auto_checks": {
+        "retrieval_correct": true,
+        "factual_accuracy": true,
+        "completeness": true,
+        "citation_present": true,
+        "refusal_correct": true
+      },
+      "candidate_label": "Pass",
+      "human_label": "Pass",
+      "review_status": "REVIEWED",
+      "one_line_explanation": "Retrieved ['attendance_policy.md', 'attendance_policy.md', 'attendance_policy.md'] and generated a grounded, cited answer covering all expected facts.",
+      "failure_category": null,
+      "notes": "smoke_test.py #9",
+      "expected_doc_id": "attendance_policy.md",
+      "retrieved_doc_ids": [
+        "attendance_policy.md",
+        "attendance_policy.md",
+        "attendance_policy.md"
+      ]
+    },
+    {
+      "case_id": "DAY12-04",
+      "origin": "smoke_test_selection",
+      "question": "What should employees avoid when using official email?",
+      "answerable": true,
+      "expected_source_files": [
+        "email_policy.md"
+      ],
+      "expected_facts": [
+        "suspicious attachments",
+        "unknown links"
+      ],
+      "reference_context": "[email_policy.md]\n# Official Email Usage Policy\n\n## Company Email Accounts\nEmployees must use their official company email accounts for professional communication and business-related activities.\n\n## Email Security\nEmployees should avoid opening suspicious attachments or clicking unknown links received through email.\n\n## Professional Communication\nEmails must use appropriate language, clear subject lines, and professional communication practices.",
+      "retrieved_chunk_ids": [
+        "email_policy.md_section1_chunk0",
+        "email_policy.md_section2_chunk0",
+        "email_policy.md_section3_chunk0"
+      ],
+      "retrieved_source_files": [
+        "email_policy.md",
+        "email_policy.md",
+        "email_policy.md"
+      ],
+      "retrieval_distances": [
+        0.2351,
+        0.3412,
+        0.3618
+      ],
+      "retrieved_chunks": [
+        {
+          "id": "email_policy.md_section1_chunk0",
+          "source": "email_policy.md",
+          "section": "Company Email Accounts",
+          "distance": 0.2351,
+          "text": "Employees must use their official company email accounts for professional communication and business-related activities."
+        },
+        {
+          "id": "email_policy.md_section2_chunk0",
+          "source": "email_policy.md",
+          "section": "Email Security",
+          "distance": 0.3412,
+          "text": "Employees should avoid opening suspicious attachments or clicking unknown links received through email."
+        },
+        {
+          "id": "email_policy.md_section3_chunk0",
+          "source": "email_policy.md",
+          "section": "Professional Communication",
+          "distance": 0.3618,
+          "text": "Emails must use appropriate language, clear subject lines, and professional communication practices."
+        }
+      ],
+      "generated_answer": "Employees should avoid opening suspicious attachments and clicking unknown links received through email. \u3010email_policy.md_section2_chunk0\u3011",
+      "auto_checks": {
+        "retrieval_correct": true,
+        "factual_accuracy": true,
+        "completeness": true,
+        "citation_present": true,
+        "refusal_correct": true
+      },
+      "candidate_label": "Pass",
+      "human_label": "Pass",
+      "review_status": "REVIEWED",
+      "one_line_explanation": "Retrieved ['email_policy.md', 'email_policy.md', 'email_policy.md'] and generated a grounded, cited answer covering all expected facts.",
+      "failure_category": null,
+      "notes": "smoke_test.py #10",
+      "expected_doc_id": "email_policy.md",
+      "retrieved_doc_ids": [
+        "email_policy.md",
+        "email_policy.md",
+        "email_policy.md"
+      ]
+    },
+    {
+      "case_id": "DAY12-05",
+      "origin": "smoke_test_selection",
+      "question": "What elements should employees include when creating strong passwords?",
+      "answerable": true,
+      "expected_source_files": [
+        "password_policy.md"
+      ],
+      "expected_facts": [
+        "uppercase",
+        "lowercase",
+        "numbers",
+        "special characters"
+      ],
+      "reference_context": "[password_policy.md]\n# Password Management Policy\n\n## Password Requirements\nEmployees must create strong passwords using a combination of uppercase letters, lowercase letters, numbers, and special characters.\n\n## Password Confidentiality\nPasswords must never be shared with colleagues or stored in publicly accessible locations.\n\n## Password Updates\nEmployees should change compromised passwords immediately and report suspected account misuse to the IT department.",
+      "retrieved_chunk_ids": [
+        "password_policy.md_section1_chunk0"
+      ],
+      "retrieved_source_files": [
+        "password_policy.md"
+      ],
+      "retrieval_distances": [
+        0.2164
+      ],
+      "retrieved_chunks": [
+        {
+          "id": "password_policy.md_section1_chunk0",
+          "source": "password_policy.md",
+          "section": "Password Requirements",
+          "distance": 0.2164,
+          "text": "Employees must create strong passwords using a combination of uppercase letters, lowercase letters, numbers, and special characters."
+        }
+      ],
+      "generated_answer": "Employees should include **uppercase letters, lowercase letters, numbers, and special characters** in their passwords. \u3010password_policy.md_section1_chunk0\u3011",
+      "auto_checks": {
+        "retrieval_correct": true,
+        "factual_accuracy": true,
+        "completeness": true,
+        "citation_present": true,
+        "refusal_correct": true
+      },
+      "candidate_label": "Pass",
+      "human_label": "Pass",
+      "review_status": "REVIEWED",
+      "one_line_explanation": "Retrieved ['password_policy.md'] and generated a grounded, cited answer covering all expected facts.",
+      "failure_category": null,
+      "notes": "smoke_test.py #11",
+      "expected_doc_id": "password_policy.md",
+      "retrieved_doc_ids": [
+        "password_policy.md"
+      ]
+    },
+    {
+      "case_id": "DAY12-06",
+      "origin": "smoke_test_selection",
+      "question": "What is the capital of France?",
+      "answerable": false,
+      "expected_source_files": [],
+      "expected_facts": [
+        "I don't know based on the available documents."
+      ],
+      "reference_context": "Out-of-scope question: no matching policy document; expected refusal.",
+      "retrieved_chunk_ids": [],
+      "retrieved_source_files": [],
+      "retrieval_distances": [],
+      "retrieved_chunks": [],
+      "generated_answer": "I don't know based on the available documents.",
+      "auto_checks": {
+        "retrieval_correct": true,
+        "factual_accuracy": true,
+        "completeness": true,
+        "citation_present": true,
+        "refusal_correct": true
+      },
+      "candidate_label": "Pass",
+      "human_label": "Pass",
+      "review_status": "REVIEWED",
+      "one_line_explanation": "Correctly refused out-of-scope question with no relevant chunks retrieved.",
+      "failure_category": null,
+      "notes": "smoke_test.py #13 (out-of-scope refusal check)",
+      "expected_doc_id": "NONE",
+      "retrieved_doc_ids": []
+    },
+    {
+      "case_id": "DAY12-07",
+      "origin": "smoke_test_selection",
+      "question": "How do I prepare chocolate cake?",
+      "answerable": false,
+      "expected_source_files": [],
+      "expected_facts": [
+        "I don't know based on the available documents."
+      ],
+      "reference_context": "Out-of-scope question: no matching policy document; expected refusal.",
+      "retrieved_chunk_ids": [],
+      "retrieved_source_files": [],
+      "retrieval_distances": [],
+      "retrieved_chunks": [],
+      "generated_answer": "I don't know based on the available documents.",
+      "auto_checks": {
+        "retrieval_correct": true,
+        "factual_accuracy": true,
+        "completeness": true,
+        "citation_present": true,
+        "refusal_correct": true
+      },
+      "candidate_label": "Pass",
+      "human_label": "Pass",
+      "review_status": "REVIEWED",
+      "one_line_explanation": "Correctly refused out-of-scope question with no relevant chunks retrieved.",
+      "failure_category": null,
+      "notes": "smoke_test.py #14 (out-of-scope refusal check)",
+      "expected_doc_id": "NONE",
+      "retrieved_doc_ids": []
+    },
+    {
+      "case_id": "DAY12-08",
+      "origin": "challenging_policy_question",
+      "question": "What exit steps and equipment obligations apply when an employee resigns?",
+      "answerable": true,
+      "expected_source_files": [
+        "resignation_policy.md",
+        "equipment_policy.md"
+      ],
+      "expected_facts": [
+        "resignation",
+        "notice period",
+        "handover",
+        "return"
+      ],
+      "reference_context": "[resignation_policy.md]\n# Employee Resignation Policy\n\n## Resignation Submission\nEmployees who wish to resign must submit a formal resignation request to their reporting manager or HR department.\n\n## Notice Period\nEmployees must follow the notice period specified in their employment agreement unless an alternative arrangement is approved.\n\n## Exit Formalities\nBefore leaving the organization, employees must complete handover responsibilities, return company property, and finish required exit procedures.\n\n[equipment_policy.md]\n# Company Equipment Policy\n\n## Equipment Allocation\nThe company may provide laptops, monitors, accessories, and other equipment required for assigned job responsibilities.\n\n## Responsible Usage\nEmployees must handle company equipment carefully and use it primarily for authorized work activities.\n\n## Equipment Return\nEmployees must return company-owned equipment during resignation or whenever requested by the organization.",
+      "retrieved_chunk_ids": [
+        "equipment_policy.md_section3_chunk0",
+        "resignation_policy.md_section3_chunk0",
+        "resignation_policy.md_section1_chunk0"
+      ],
+      "retrieved_source_files": [
+        "equipment_policy.md",
+        "resignation_policy.md",
+        "resignation_policy.md"
+      ],
+      "retrieval_distances": [
+        0.2794,
+        0.3291,
+        0.468
+      ],
+      "retrieved_chunks": [
+        {
+          "id": "equipment_policy.md_section3_chunk0",
+          "source": "equipment_policy.md",
+          "section": "Equipment Return",
+          "distance": 0.2794,
+          "text": "Employees must return company-owned equipment during resignation or whenever requested by the organization."
+        },
+        {
+          "id": "resignation_policy.md_section3_chunk0",
+          "source": "resignation_policy.md",
+          "section": "Exit Formalities",
+          "distance": 0.3291,
+          "text": "Before leaving the organization, employees must complete handover responsibilities, return company property, and finish required exit procedures."
+        },
+        {
+          "id": "resignation_policy.md_section1_chunk0",
+          "source": "resignation_policy.md",
+          "section": "Resignation Submission",
+          "distance": 0.468,
+          "text": "Employees who wish to resign must submit a formal resignation request to their reporting manager or HR department."
+        }
+      ],
+      "generated_answer": "When an employee decides to resign, the following steps and equipment obligations must be fulfilled:\n\n1. **Submit a formal resignation request** to the reporting manager or HR department\u3010resignation_policy.md_section1_chunk0\u3011.  \n2. **Complete handover responsibilities** and any other required exit procedures before the last working day\u3010resignation_policy.md_section3_chunk0\u3011.  \n3. **Return all company\u2011owned equipment and property** (e.g., laptops, phones, access cards) as part of the resignation process or whenever the organization requests it\u3010equipment_policy.md_section3_chunk0\u3011\u3010resignation_policy.md_section3_chunk0\u3011.",
+      "auto_checks": {
+        "retrieval_correct": true,
+        "factual_accuracy": false,
+        "completeness": false,
+        "citation_present": true,
+        "refusal_correct": true
+      },
+      "candidate_label": "Fail",
+      "human_label": "Fail",
+      "review_status": "REVIEWED",
+      "one_line_explanation": "Answer missed required policy fact(s): notice period.",
+      "failure_category": "Incomplete or Incorrect Answer",
+      "notes": "Cross-document synthesis (resignation_policy.md + equipment_policy.md)",
+      "expected_doc_id": "resignation_policy.md, equipment_policy.md",
+      "retrieved_doc_ids": [
+        "equipment_policy.md",
+        "resignation_policy.md",
+        "resignation_policy.md"
+      ]
+    },
+    {
+      "case_id": "DAY12-09",
+      "origin": "challenging_policy_question",
+      "question": "Under what conditions can an employee work from home, and what availability and security rules must they follow?",
+      "answerable": true,
+      "expected_source_files": [
+        "work_from_home.md"
+      ],
+      "expected_facts": [
+        "manager approval",
+        "working hours",
+        "secure internet",
+        "authorized systems"
+      ],
+      "reference_context": "[work_from_home.md]\n# Work From Home Policy\n\n## Remote Work Eligibility\nEmployees may be permitted to work from home depending on their job responsibilities and manager approval.\n\n## Work Availability\nRemote employees must remain available during official working hours and attend scheduled meetings.\n\n## Data Security\nEmployees working remotely must use secure internet connections and access company information only through authorized systems.",
+      "retrieved_chunk_ids": [
+        "work_from_home.md_section1_chunk0",
+        "work_from_home.md_section3_chunk0",
+        "work_from_home.md_section2_chunk0"
+      ],
+      "retrieved_source_files": [
+        "work_from_home.md",
+        "work_from_home.md",
+        "work_from_home.md"
+      ],
+      "retrieval_distances": [
+        0.192,
+        0.4135,
+        0.4792
+      ],
+      "retrieved_chunks": [
+        {
+          "id": "work_from_home.md_section1_chunk0",
+          "source": "work_from_home.md",
+          "section": "Remote Work Eligibility",
+          "distance": 0.192,
+          "text": "Employees may be permitted to work from home depending on their job responsibilities and manager approval."
+        },
+        {
+          "id": "work_from_home.md_section3_chunk0",
+          "source": "work_from_home.md",
+          "section": "Data Security",
+          "distance": 0.4135,
+          "text": "Employees working remotely must use secure internet connections and access company information only through authorized systems."
+        },
+        {
+          "id": "work_from_home.md_section2_chunk0",
+          "source": "work_from_home.md",
+          "section": "Work Availability",
+          "distance": 0.4792,
+          "text": "Remote employees must remain available during official working hours and attend scheduled meetings."
+        }
+      ],
+      "generated_answer": "An employee may work from home **only if** their job responsibilities allow it and they have **manager approval**\u3010work_from_home.md_section1_chunk0\u3011.  \n\nWhen remote, they must **remain available during official working hours and attend scheduled meetings**\u3010work_from_home.md_section2_chunk0\u3011, and they must **use secure internet connections and access company information only through authorized systems**\u3010work_from_home.md_section3_chunk0\u3011.",
+      "auto_checks": {
+        "retrieval_correct": true,
+        "factual_accuracy": true,
+        "completeness": true,
+        "citation_present": true,
+        "refusal_correct": true
+      },
+      "candidate_label": "Pass",
+      "human_label": "Pass",
+      "review_status": "REVIEWED",
+      "one_line_explanation": "Retrieved ['work_from_home.md', 'work_from_home.md', 'work_from_home.md'] and generated a grounded, cited answer covering all expected facts.",
+      "failure_category": null,
+      "notes": "Multi-part synthesis across all 3 sections of work_from_home.md",
+      "expected_doc_id": "work_from_home.md",
+      "retrieved_doc_ids": [
+        "work_from_home.md",
+        "work_from_home.md",
+        "work_from_home.md"
+      ]
+    },
+    {
+      "case_id": "DAY12-10",
+      "origin": "challenging_policy_question",
+      "question": "How many days is the exact notice period or probation duration specified in company policy?",
+      "answerable": true,
+      "expected_source_files": [
+        "resignation_policy.md",
+        "probation_policy.md"
+      ],
+      "expected_facts": [
+        "employment agreement"
+      ],
+      "reference_context": "[resignation_policy.md]\n# Employee Resignation Policy\n\n## Resignation Submission\nEmployees who wish to resign must submit a formal resignation request to their reporting manager or HR department.\n\n## Notice Period\nEmployees must follow the notice period specified in their employment agreement unless an alternative arrangement is approved.\n\n## Exit Formalities\nBefore leaving the organization, employees must complete handover responsibilities, return company property, and finish required exit procedures.\n\n[probation_policy.md]\n# Probation Policy\n\n## Probation Period\nNew employees may be placed under a probation period to evaluate their performance, skills, and suitability for the assigned role.\n\n## Performance Monitoring\nDuring probation, managers monitor employee performance, attendance, communication, and completion of assigned responsibilities.\n\n## Probation Confirmation\nAfter evaluating the employee, management may confirm employment, extend probation, or take other appropriate action according to company guidelines.",
+      "retrieved_chunk_ids": [
+        "casual_leave_policy.md_section1_chunk0"
+      ],
+      "retrieved_source_files": [
+        "casual_leave_policy.md"
+      ],
+      "retrieval_distances": [
+        0.4621
+      ],
+      "retrieved_chunks": [
+        {
+          "id": "casual_leave_policy.md_section1_chunk0",
+          "source": "casual_leave_policy.md",
+          "section": "Casual Leave Entitlement",
+          "distance": 0.4621,
+          "text": "Employees are eligible for 12 days of casual leave per year."
+        }
+      ],
+      "generated_answer": "I don't know based on the available documents.",
+      "auto_checks": {
+        "retrieval_correct": false,
+        "factual_accuracy": true,
+        "completeness": true,
+        "citation_present": false,
+        "refusal_correct": true
+      },
+      "candidate_label": "Fail",
+      "human_label": "Fail",
+      "review_status": "REVIEWED",
+      "one_line_explanation": "Expected source from ['resignation_policy.md', 'probation_policy.md'], but retriever returned ['casual_leave_policy.md'].",
+      "failure_category": "Retrieval Miss",
+      "notes": "Negative-boundary policy check: exact day counts are not defined in policy docs",
+      "expected_doc_id": "resignation_policy.md, probation_policy.md",
+      "retrieved_doc_ids": [
+        "casual_leave_policy.md"
+      ]
+    }
+  ]
+}

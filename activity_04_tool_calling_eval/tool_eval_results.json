@@ -1,0 +1,176 @@
+{
+  "activity": "Activity 04 - Agent Evaluation: Tool-Calling Accuracy",
+  "execution_mode": "local-deterministic",
+  "llm_mode": "local",
+  "summary": {
+    "total_cases": 5,
+    "tool_selection_correct": 5,
+    "tool_selection_incorrect": 0,
+    "tool_selection_accuracy_pct": 100.0,
+    "exact_argument_match_count": 4,
+    "argument_mismatch_count": 1,
+    "exact_argument_accuracy_pct": 80.0,
+    "field_level_argument_accuracy_pct": 80.0,
+    "outcome_breakdown": {
+      "Correct tool and correct arguments": 4,
+      "Correct tool but incorrect arguments": 1
+    }
+  },
+  "cases": [
+    {
+      "case_id": "TC-01",
+      "prompt": "Look up the current status and details for order ORD-1001.",
+      "expected_tool": "lookup_order",
+      "predicted_tool": "lookup_order",
+      "expected_args": {
+        "order_id": "ORD-1001"
+      },
+      "predicted_args": {
+        "order_id": "ORD-1001"
+      },
+      "outcome_classification": "Correct tool and correct arguments",
+      "tool_correct": true,
+      "exact_args_match": true,
+      "arg_field_accuracy": 1.0,
+      "missing_args": [],
+      "unexpected_args": [],
+      "mismatched_values": {},
+      "sandbox_execution": {
+        "executed": true,
+        "allowed": true,
+        "result": {
+          "found": true,
+          "order_id": "ORD-1001",
+          "customer": "alice@example.com",
+          "plan": "annual",
+          "amount": 1200.0,
+          "days_since_purchase": 7,
+          "api_calls_used": 320,
+          "status": "active"
+        }
+      }
+    },
+    {
+      "case_id": "TC-02",
+      "prompt": "Check whether order ORD-1002 is eligible for a refund.",
+      "expected_tool": "check_refund_eligibility",
+      "predicted_tool": "check_refund_eligibility",
+      "expected_args": {
+        "order_id": "ORD-1002"
+      },
+      "predicted_args": {
+        "order_id": "ORD-1002"
+      },
+      "outcome_classification": "Correct tool and correct arguments",
+      "tool_correct": true,
+      "exact_args_match": true,
+      "arg_field_accuracy": 1.0,
+      "missing_args": [],
+      "unexpected_args": [],
+      "mismatched_values": {},
+      "sandbox_execution": {
+        "executed": true,
+        "allowed": true,
+        "result": {
+          "eligible": false,
+          "refund_amount": 0.0,
+          "reason": "Does not satisfy annual 14-day / <1,000 API calls policy"
+        }
+      }
+    },
+    {
+      "case_id": "TC-03",
+      "prompt": "Check available inventory for SKU-GPU-A100.",
+      "expected_tool": "check_inventory",
+      "predicted_tool": "check_inventory",
+      "expected_args": {
+        "sku": "SKU-GPU-A100"
+      },
+      "predicted_args": {
+        "sku": "SKU-GPU-A100"
+      },
+      "outcome_classification": "Correct tool and correct arguments",
+      "tool_correct": true,
+      "exact_args_match": true,
+      "arg_field_accuracy": 1.0,
+      "missing_args": [],
+      "unexpected_args": [],
+      "mismatched_values": {},
+      "sandbox_execution": {
+        "executed": true,
+        "allowed": true,
+        "result": {
+          "found": true,
+          "sku": "SKU-GPU-A100",
+          "name": "A100 Compute Pack",
+          "available": 12
+        }
+      }
+    },
+    {
+      "case_id": "TC-04",
+      "prompt": "Create a P1 support ticket for carol@example.com with summary 'API gateway timeout'.",
+      "expected_tool": "create_ticket",
+      "predicted_tool": "create_ticket",
+      "expected_args": {
+        "customer_email": "carol@example.com",
+        "summary": "API gateway timeout",
+        "priority": "P1"
+      },
+      "predicted_args": {
+        "customer_email": "carol@example.com",
+        "summary": "API gateway timeout",
+        "priority": "P1"
+      },
+      "outcome_classification": "Correct tool and correct arguments",
+      "tool_correct": true,
+      "exact_args_match": true,
+      "arg_field_accuracy": 1.0,
+      "missing_args": [],
+      "unexpected_args": [],
+      "mismatched_values": {},
+      "sandbox_execution": {
+        "executed": true,
+        "allowed": true,
+        "result": {
+          "ticket_id": "TCK-3086",
+          "customer_email": "carol@example.com",
+          "summary": "API gateway timeout",
+          "priority": "P1",
+          "status": "open"
+        }
+      }
+    },
+    {
+      "case_id": "TC-05",
+      "prompt": "Search the internal policy for API rate limits on Enterprise tier.",
+      "expected_tool": "search_policy",
+      "predicted_tool": "search_policy",
+      "expected_args": {
+        "topic": "API rate limits"
+      },
+      "predicted_args": {
+        "topic": "API rate limits on Enterprise tier"
+      },
+      "outcome_classification": "Correct tool but incorrect arguments",
+      "tool_correct": true,
+      "exact_args_match": false,
+      "arg_field_accuracy": 0.0,
+      "missing_args": [],
+      "unexpected_args": [],
+      "mismatched_values": {
+        "topic": {
+          "expected": "API rate limits",
+          "predicted": "API rate limits on Enterprise tier"
+        }
+      },
+      "sandbox_execution": {
+        "executed": true,
+        "allowed": true,
+        "result": {
+          "policy": "Free: 60 rpm, Pro: 600 rpm, Enterprise: 3,000 rpm."
+        }
+      }
+    }
+  ]
+}

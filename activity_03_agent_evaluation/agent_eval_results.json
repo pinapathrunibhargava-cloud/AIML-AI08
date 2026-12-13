@@ -1,0 +1,170 @@
+{
+  "activity": "Activity 03 - Agent Trajectory Evaluation",
+  "execution_mode": "local-deterministic",
+  "llm_mode": "local",
+  "summary": {
+    "total_tasks": 2,
+    "strict_match_count": 1,
+    "strict_fail_count": 1,
+    "strict_match_rate_pct": 50.0,
+    "unordered_match_count": 2,
+    "unordered_fail_count": 0,
+    "unordered_match_rate_pct": 100.0,
+    "tasks_with_missing_tools": 0,
+    "tasks_with_unexpected_tools": 0,
+    "tasks_with_duplicate_tools": 0
+  },
+  "tasks": [
+    {
+      "task_id": "AGENT-01",
+      "request": "Check order ORD-1001, verify whether it qualifies for a refund, and send an update email to alice@example.com.",
+      "expected_trajectory": [
+        "lookup_order",
+        "check_refund_eligibility",
+        "send_email"
+      ],
+      "actual_trajectory": [
+        "lookup_order",
+        "check_refund_eligibility",
+        "send_email"
+      ],
+      "attempted_trajectory": [
+        "lookup_order",
+        "check_refund_eligibility",
+        "send_email"
+      ],
+      "blocked_calls": 0,
+      "strict_match": true,
+      "unordered_match": true,
+      "order_mismatch": false,
+      "status": "Exact Match",
+      "missing_tools": [],
+      "unexpected_tools": [],
+      "duplicate_tools": [],
+      "duplicate_tool_counts": {},
+      "trace_steps": [
+        {
+          "step": 1,
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "ORD-1001"
+          },
+          "allowed": true,
+          "result": {
+            "found": true,
+            "order_id": "ORD-1001",
+            "customer": "alice@example.com",
+            "plan": "annual",
+            "amount": 1200.0,
+            "days_since_purchase": 7,
+            "api_calls_used": 320,
+            "status": "active"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "check_refund_eligibility",
+          "args": {
+            "order_id": "ORD-1001"
+          },
+          "allowed": true,
+          "result": {
+            "eligible": true,
+            "refund_amount": 1200.0,
+            "reason": "Within 14-day annual refund window and under 1,000 API calls"
+          }
+        },
+        {
+          "step": 3,
+          "tool": "send_email",
+          "args": {
+            "recipient": "alice@example.com",
+            "subject": "Refund Eligibility Update for ORD-1001",
+            "body": "Order ORD-1001 refund eligibility: True ($1200.0)."
+          },
+          "allowed": true,
+          "result": {
+            "sent": true,
+            "recipient": "alice@example.com",
+            "subject": "Refund Eligibility Update for ORD-1001",
+            "bytes": 50
+          }
+        }
+      ],
+      "final_answer": "Order ORD-1001 refund eligibility: True ($1200.0)."
+    },
+    {
+      "task_id": "AGENT-02",
+      "request": "Check the SLA policy for P2 tickets, verify inventory for SKU-EDGE-BOX, and create a P2 support ticket for bob@example.com.",
+      "expected_trajectory": [
+        "check_inventory",
+        "search_policy",
+        "create_ticket"
+      ],
+      "actual_trajectory": [
+        "search_policy",
+        "check_inventory",
+        "create_ticket"
+      ],
+      "attempted_trajectory": [
+        "search_policy",
+        "check_inventory",
+        "create_ticket"
+      ],
+      "blocked_calls": 0,
+      "strict_match": false,
+      "unordered_match": true,
+      "order_mismatch": true,
+      "status": "Unordered Match Only (Order Mismatch)",
+      "missing_tools": [],
+      "unexpected_tools": [],
+      "duplicate_tools": [],
+      "duplicate_tool_counts": {},
+      "trace_steps": [
+        {
+          "step": 1,
+          "tool": "search_policy",
+          "args": {
+            "topic": "P2 ticket SLA"
+          },
+          "allowed": true,
+          "result": {
+            "policy": "P1 outages receive initial response within 15 minutes."
+          }
+        },
+        {
+          "step": 2,
+          "tool": "check_inventory",
+          "args": {
+            "sku": "SKU-EDGE-BOX"
+          },
+          "allowed": true,
+          "result": {
+            "found": true,
+            "sku": "SKU-EDGE-BOX",
+            "name": "Edge Inference Appliance",
+            "available": 0
+          }
+        },
+        {
+          "step": 3,
+          "tool": "create_ticket",
+          "args": {
+            "customer_email": "bob@example.com",
+            "summary": "SKU-EDGE-BOX stock=0; P1 outages receive initial response within 15 minutes.",
+            "priority": "P2"
+          },
+          "allowed": true,
+          "result": {
+            "ticket_id": "TCK-9267",
+            "customer_email": "bob@example.com",
+            "summary": "SKU-EDGE-BOX stock=0; P1 outages receive initial response within 15 minutes.",
+            "priority": "P2",
+            "status": "open"
+          }
+        }
+      ],
+      "final_answer": "Opened TCK-9267 for bob@example.com."
+    }
+  ]
+}

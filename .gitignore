@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Generated runtime logs / temp artifacts (reports inside activities are kept)
+*.log
+.DS_Store
+Thumbs.db
+
+
+# Legacy backup files
+*.bak.json

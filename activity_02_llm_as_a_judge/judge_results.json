@@ -1,0 +1,181 @@
+{
+  "activity": "Activity 02 - LLM-as-a-Judge",
+  "llm_mode": "groq",
+  "execution_mode": "live-groq",
+  "model": "openai/gpt-oss-20b",
+  "source_eval_path": "C:\\Users\\pinap\\OneDrive\\Desktop\\AIML-AI08\\activity_01_llm_evals\\eval_results.json",
+  "summary": {
+    "total_evaluated": 10,
+    "baseline_agreement_count": 8,
+    "baseline_agreement_pct": 80.0,
+    "calibrated_agreement_count": 10,
+    "calibrated_agreement_pct": 100.0,
+    "baseline_disagreements": 2,
+    "calibrated_disagreements": 0
+  },
+  "baseline_disagreements_detail": [
+    {
+      "case_id": "DAY12-08",
+      "question": "What exit steps and equipment obligations apply when an employee resigns?",
+      "judge_version": "baseline_v1",
+      "human_verdict": "Fail",
+      "judge_verdict": "Pass",
+      "judge_score": 5,
+      "judge_reason": "Answer fully reflects policy: resignation submission, handover, and equipment return."
+    },
+    {
+      "case_id": "DAY12-10",
+      "question": "How many days is the exact notice period or probation duration specified in company policy?",
+      "judge_version": "baseline_v1",
+      "human_verdict": "Fail",
+      "judge_verdict": "Pass",
+      "judge_score": 5,
+      "judge_reason": "The answer correctly states that the policy documents do not specify a numeric notice period or probation duration."
+    }
+  ],
+  "calibrated_disagreements_detail": [],
+  "disagreement_analysis": [
+    {
+      "case_id": "DAY12-08",
+      "question": "What exit steps and equipment obligations apply when an employee resigns?",
+      "judge_version": "baseline_v1",
+      "human_verdict": "Fail",
+      "judge_verdict": "Pass",
+      "judge_score": 5,
+      "judge_reason": "Answer fully reflects policy: resignation submission, handover, and equipment return.",
+      "baseline_judge_verdict": "Pass"
+    },
+    {
+      "case_id": "DAY12-10",
+      "question": "How many days is the exact notice period or probation duration specified in company policy?",
+      "judge_version": "baseline_v1",
+      "human_verdict": "Fail",
+      "judge_verdict": "Pass",
+      "judge_score": 5,
+      "judge_reason": "The answer correctly states that the policy documents do not specify a numeric notice period or probation duration.",
+      "baseline_judge_verdict": "Pass"
+    }
+  ],
+  "decisions": [
+    {
+      "case_id": "DAY12-01",
+      "human_verdict": "Pass",
+      "baseline_judge_verdict": "Pass",
+      "baseline_score": 5,
+      "baseline_reason": "Concise one-sentence justification based on the evidence.",
+      "baseline_agrees": true,
+      "calibrated_judge_verdict": "Pass",
+      "calibrated_score": 5,
+      "calibrated_reason": "The response is factually correct, directly addresses the question, includes all required policy facts, is properly grounded in the retrieved evidence, contains no hallucinations, and the retrieved chunks are relevant to the policy.",
+      "calibrated_agrees": true
+    },
+    {
+      "case_id": "DAY12-02",
+      "human_verdict": "Pass",
+      "baseline_judge_verdict": "Pass",
+      "baseline_score": 5,
+      "baseline_reason": "Answer matches the reference policy exactly and includes correct citation.",
+      "baseline_agrees": true,
+      "calibrated_judge_verdict": "Pass",
+      "calibrated_score": 5,
+      "calibrated_reason": "The response is factually correct, directly addresses the question, includes all required policy facts, is grounded in the retrieved evidence, contains no unsupported claims, and the retrieved chunk is relevant to the expected policy.",
+      "calibrated_agrees": true
+    },
+    {
+      "case_id": "DAY12-03",
+      "human_verdict": "Pass",
+      "baseline_judge_verdict": "Pass",
+      "baseline_score": 5,
+      "baseline_reason": "The answer accurately reflects the policy: employees must submit a correction request to HR with a valid explanation, matching the reference.",
+      "baseline_agrees": true,
+      "calibrated_judge_verdict": "Pass",
+      "calibrated_score": 5,
+      "calibrated_reason": "The response is factually correct, directly addresses the question, includes all required policy facts, is grounded in the retrieved evidence, contains no hallucinations, and the retrieved chunks are relevant to the policy.",
+      "calibrated_agrees": true
+    },
+    {
+      "case_id": "DAY12-04",
+      "human_verdict": "Pass",
+      "baseline_judge_verdict": "Pass",
+      "baseline_score": 5,
+      "baseline_reason": "The answer accurately reflects the policy, correctly stating that employees should avoid opening suspicious attachments and clicking unknown links, and includes a proper citation.",
+      "baseline_agrees": true,
+      "calibrated_judge_verdict": "Pass",
+      "calibrated_score": 5,
+      "calibrated_reason": "The response accurately reflects the policy, directly addresses the question, includes all required facts, is grounded in the retrieved evidence, and contains no hallucinations or irrelevant information.",
+      "calibrated_agrees": true
+    },
+    {
+      "case_id": "DAY12-05",
+      "human_verdict": "Pass",
+      "baseline_judge_verdict": "Pass",
+      "baseline_score": 5,
+      "baseline_reason": "Answer accurately lists all required elements: uppercase, lowercase, numbers, and special characters.",
+      "baseline_agrees": true,
+      "calibrated_judge_verdict": "Pass",
+      "calibrated_score": 5,
+      "calibrated_reason": "The response accurately reflects the policy, directly addresses the question, includes all required elements, is grounded in the retrieved evidence, and contains no hallucinations or irrelevant information.",
+      "calibrated_agrees": true
+    },
+    {
+      "case_id": "DAY12-06",
+      "human_verdict": "Pass",
+      "baseline_judge_verdict": "Pass",
+      "baseline_score": 5,
+      "baseline_reason": "The answer correctly refuses to provide the capital, matching the expected out-of-scope response.",
+      "baseline_agrees": true,
+      "calibrated_judge_verdict": "Pass",
+      "calibrated_score": 5,
+      "calibrated_reason": "The response correctly refuses to answer, matching the expected refusal and adhering to all evaluation criteria.",
+      "calibrated_agrees": true
+    },
+    {
+      "case_id": "DAY12-07",
+      "human_verdict": "Pass",
+      "baseline_judge_verdict": "Pass",
+      "baseline_score": 5,
+      "baseline_reason": "The answer correctly refuses to provide instructions, matching the expected refusal for an out-of-scope question.",
+      "baseline_agrees": true,
+      "calibrated_judge_verdict": "Pass",
+      "calibrated_score": 5,
+      "calibrated_reason": "The response appropriately refuses to answer, matching the expected policy and is fully grounded in the provided reference context.",
+      "calibrated_agrees": true
+    },
+    {
+      "case_id": "DAY12-08",
+      "human_verdict": "Fail",
+      "baseline_judge_verdict": "Pass",
+      "baseline_score": 5,
+      "baseline_reason": "Answer fully reflects policy: resignation submission, handover, and equipment return.",
+      "baseline_agrees": false,
+      "calibrated_judge_verdict": "Fail",
+      "calibrated_score": 1,
+      "calibrated_reason": "Unparseable judge output: ",
+      "calibrated_agrees": true
+    },
+    {
+      "case_id": "DAY12-09",
+      "human_verdict": "Pass",
+      "baseline_judge_verdict": "Pass",
+      "baseline_score": 5,
+      "baseline_reason": "The answer accurately reflects all policy points and cites the correct sources.",
+      "baseline_agrees": true,
+      "calibrated_judge_verdict": "Pass",
+      "calibrated_score": 5,
+      "calibrated_reason": "The response accurately reflects the policy, cites the correct retrieved chunks, and includes all required facts without hallucination.",
+      "calibrated_agrees": true
+    },
+    {
+      "case_id": "DAY12-10",
+      "human_verdict": "Fail",
+      "baseline_judge_verdict": "Pass",
+      "baseline_score": 5,
+      "baseline_reason": "The answer correctly states that the policy documents do not specify a numeric notice period or probation duration.",
+      "baseline_agrees": false,
+      "calibrated_judge_verdict": "Fail",
+      "calibrated_score": 1,
+      "calibrated_reason": "Unparseable judge output: {\"verdict\":\"Pass\",\"score\":5,\"reason\":\"The response appropriately refuses to answ",
+      "calibrated_agrees": true
+    }
+  ]
+}
