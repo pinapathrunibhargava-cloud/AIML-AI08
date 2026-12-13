@@ -22,7 +22,8 @@ from activity_02_llm_as_a_judge.run_judge import (
     load_saved_judge_results,
     run_activity,
 )
-from shared.llm_client import LLMResponse
+from shared.llm_client import GroqLLMClient, LLMResponse
+from shared.rag_system import DEFAULT_KB_DOCUMENTS
 
 
 def test_prompts_and_activity_07_compatibility() -> None:
@@ -165,18 +166,33 @@ def test_mocked_groq_judge_and_v2_disagreement_logging(tmp_path: Path) -> None:
 def test_saved_inspection_backup_guard_and_no_silent_fallback(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    saved = load_saved_judge_results(LEGACY_BACKUP_PATH)
+    # Self-contained saved-result fixture under tmp_path (no committed .bak.json required)
+    saved_fixture = tmp_path / "saved_judge_results.json"
+    saved_fixture.write_text(
+        json.dumps(
+            {
+                "activity": "Activity 02 - LLM-as-a-Judge",
+                "summary": {"total_evaluated": 10},
+                "decisions": [{"case_id": f"CASE-{i:02d}"} for i in range(1, 11)],
+            }
+        ),
+        encoding="utf-8",
+    )
+    saved = load_saved_judge_results(saved_fixture)
     assert saved["summary"]["total_evaluated"] == 10
+    assert len(saved["decisions"]) == 10
 
-    # Refuses to overwrite legacy backup
+    # Missing saved results must raise FileNotFoundError
+    with pytest.raises(FileNotFoundError):
+        load_saved_judge_results(tmp_path / "nonexistent_judge_results.json")
+
+    # Refuses to overwrite legacy backup path (path guard does not require file to exist)
     with pytest.raises(ValueError, match="legacy backup"):
         run_activity(mode="local", save_path=LEGACY_BACKUP_PATH, act1_path=ACT1_RESULTS_PATH)
 
     # Missing GROQ_API_KEY in mode='groq' must raise loudly instead of falling back to local
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     bad_env = tmp_path / "missing.env"
-    from shared.llm_client import GroqLLMClient
-
     client = GroqLLMClient(mode="groq", env_path=bad_env)
     with pytest.raises(RuntimeError, match="GROQ_API_KEY"):
         run_activity(
@@ -188,8 +204,96 @@ def test_saved_inspection_backup_guard_and_no_silent_fallback(
 
 
 def test_activity_02_judge_calibration_legacy_schema(tmp_path: Path) -> None:
-    legacy_act1 = PROJECT_ROOT / "activity_01_llm_evals" / "eval_results.legacy_tfidf.bak.json"
+    doc_by_id = {d.doc_id: d for d in DEFAULT_KB_DOCUMENTS}
+    legacy_rows = [
+        {
+            "case_id": "RAG-01",
+            "question": "What is the refund window for annual SaaS plans?",
+            "expected_doc_id": "doc-01",
+            "retrieved_doc_ids": ["doc-01"],
+            "generated_answer": doc_by_id["doc-01"].content,
+            "verdict": "Pass",
+        },
+        {
+            "case_id": "RAG-02",
+            "question": "What API rate limits apply to Free and Enterprise tiers?",
+            "expected_doc_id": "doc-02",
+            "retrieved_doc_ids": ["doc-02"],
+            "generated_answer": doc_by_id["doc-02"].content,
+            "verdict": "Pass",
+        },
+        {
+            "case_id": "RAG-03",
+            "question": "Which encryption standards are used?",
+            "expected_doc_id": "doc-03",
+            "retrieved_doc_ids": ["doc-03"],
+            "generated_answer": doc_by_id["doc-03"].content,
+            "verdict": "Pass",
+        },
+        {
+            "case_id": "RAG-04",
+            "question": "How fast must engineers respond to a P1 outage?",
+            "expected_doc_id": "doc-04",
+            "retrieved_doc_ids": ["doc-04"],
+            "generated_answer": doc_by_id["doc-04"].content,
+            "verdict": "Pass",
+        },
+        {
+            "case_id": "RAG-05",
+            "question": "How many vacation days carry over?",
+            "expected_doc_id": "doc-05",
+            "retrieved_doc_ids": ["doc-05"],
+            "generated_answer": doc_by_id["doc-05"].content,
+            "verdict": "Pass",
+        },
+        {
+            "case_id": "RAG-06",
+            "question": "What MFA methods are allowed for admins?",
+            "expected_doc_id": "doc-07",
+            "retrieved_doc_ids": ["doc-07"],
+            "generated_answer": doc_by_id["doc-07"].content,
+            "verdict": "Pass",
+        },
+        {
+            "case_id": "RAG-07",
+            "question": "How long are telemetry logs kept before purge?",
+            "expected_doc_id": "doc-06",
+            "retrieved_doc_ids": ["doc-09"],
+            "generated_answer": doc_by_id["doc-09"].content,
+            "verdict": "Fail",
+        },
+        {
+            "case_id": "RAG-08",
+            "question": "What approvals are required before deploying an LLM prompt?",
+            "expected_doc_id": "doc-08",
+            "retrieved_doc_ids": ["doc-08"],
+            "generated_answer": "Only 70% offline eval accuracy and PM sign-off is required.",
+            "verdict": "Fail",
+        },
+        {
+            "case_id": "RAG-09",
+            "question": "What is the minimum password length and rotation policy?",
+            "expected_doc_id": "doc-09",
+            "retrieved_doc_ids": ["doc-09"],
+            "generated_answer": "Passwords must be at least 14 characters long.",
+            "verdict": "Fail",
+        },
+        {
+            "case_id": "RAG-10",
+            "question": "How does sandbox webhook replay protection validate timestamps?",
+            "expected_doc_id": "doc-10",
+            "retrieved_doc_ids": [],
+            "generated_answer": "No relevant policy found.",
+            "verdict": "Fail",
+        },
+    ]
+    legacy_act1 = tmp_path / "eval_results.legacy.json"
+    legacy_act1.write_text(json.dumps({"results": legacy_rows}), encoding="utf-8")
+
     out_file = tmp_path / "judge_results_legacy.json"
     payload = run_activity(mode="local", save_path=out_file, act1_path=legacy_act1)
+    assert payload["summary"]["total_evaluated"] == 10
     assert payload["summary"]["baseline_agreement_pct"] == 80.0
     assert payload["summary"]["calibrated_agreement_pct"] == 100.0
+    assert payload["summary"]["baseline_disagreements"] == 2
+    assert payload["summary"]["calibrated_disagreements"] == 0
